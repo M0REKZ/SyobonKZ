@@ -76,6 +76,9 @@ if(SYOBONKZ_USE_SDL3)
         # need ttf libs
         set(SDLTTF_VENDORED ON)
 
+        # this gives error when building on windows, we dont need AVIF anyways...
+        set(SDLIMAGE_AVIF OFF CACHE BOOL "" FORCE)
+
         # add SDL3 libs
         add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3 EXCLUDE_FROM_ALL)
         add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3_image EXCLUDE_FROM_ALL)
@@ -88,7 +91,7 @@ if(SYOBONKZ_USE_SDL3)
         # add SDL3_gfx
         add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3_gfx EXCLUDE_FROM_ALL)
 
-        # dont build static
+        # dont build shared
         set_target_properties(SDL3_gfx_Shared PROPERTIES EXCLUDE_FROM_ALL TRUE)
         set(SDL3_GFX_LIB SDL3_gfx_Static)
     endif()
