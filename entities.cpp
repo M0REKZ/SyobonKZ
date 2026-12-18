@@ -119,8 +119,8 @@ void HandleEnemies()
             switch (EnemyType[t])
             {
             case EEnemyType::SA3_SHARK:
-                EnemySizeX[t] = 10000;
-                EnemySizeY[t] = 6000;
+                EnemySizeX[t] = DOUBLE_TO_GAME_X_POS(1.8);
+                EnemySizeY[t] = DOUBLE_TO_GAME_X_POS(0.9);
                 EnemyMovementType[t] = 0;
                 /*EnemyAITimer++;
                 if (EnemyAITimer % 10 == 0)

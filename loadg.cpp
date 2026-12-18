@@ -97,6 +97,8 @@ void loadg(void)
     Main_GFX_KZ[32] = LoadGraph("res/sa3/item_block_open_water.png", false);
     Main_GFX_KZ[33] = LoadGraph("res/sa3/plant_water.png", false);
     Main_GFX_KZ[34] = LoadGraph("res/sa3/shark.png", false);
+    Main_GFX_KZ[35] = LoadGraph("res/sa3/syobon_swim_1.png", false);
+    Main_GFX_KZ[36] = LoadGraph("res/sa3/syobon_swim_2.png", false);
 
     Sliced_GFX_KZ[0] = DerivationGraph(0, 0, 64, 29, Main_GFX_KZ[0]);
     Sliced_GFX_KZ[1] = DerivationGraph(0, 31, 70, 40, Main_GFX_KZ[0]);

@@ -2380,7 +2380,21 @@ void RenderPlayer()
         }
         if (PlayerGrounded == 0)
         {
-            drawimage(Sliced_GFX[2][0], PlayerX / 100, PlayerY / 100);
+            if(PlayerSwimMode)
+            {
+                if (PlayerSwimDelay > 0)
+                {
+                    drawimage(Main_GFX_KZ[35], PlayerX / 100, PlayerY / 100);
+                }
+                else
+                {
+                    drawimage(Main_GFX_KZ[36], PlayerX / 100, PlayerY / 100);
+                }
+            }
+            else
+            {
+                drawimage(Sliced_GFX[2][0], PlayerX / 100, PlayerY / 100);
+            }
         }
     }
     // 巨大化 (Huge)
