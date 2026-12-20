@@ -60,8 +60,6 @@ int main(int argc, char *argv[])
 	DrawString(200, 200, "Loading...", GetColor(255, 255, 255));
 	SyobonKZScreenFlip(screen);
 
-	LoadConfig();
-
 	if(SyobonGlobalConfig.Fullscreen && !SyobonKZIsFullscreen())
 	{
 		SyobonKZToggleFullscreen();

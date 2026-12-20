@@ -2,6 +2,8 @@
 
 #include "sdl_includer.h"
 
+#include "config.h"
+
 #ifdef SYOBONKZ_USE_SDL3
 
     SDL_Window * pWindow = nullptr;
@@ -175,7 +177,7 @@ SDL_Surface *SyobonKZCreateWindow(int width, int height, int bpp, Uint32 flags)
             return nullptr;
         }
 
-        SDL_SetTextureScaleMode(pTexture, SDL_SCALEMODE_NEAREST);
+        SDL_SetTextureScaleMode(pTexture, SyobonGlobalConfig.RenderMode == SConfig::ERenderMode::NEAREST ? SDL_SCALEMODE_NEAREST : SDL_SCALEMODE_PIXELART);
 
         return pWindowSurface;
     #endif

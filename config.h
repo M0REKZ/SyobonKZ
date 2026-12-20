@@ -36,9 +36,15 @@ struct SSyobonGameLevel
 
 struct SConfig
 {
+    enum class ERenderMode : int
+    {
+        PIXELART = 0,
+        NEAREST = 1,
+    };
     std::set<SSyobonGameLevel> LevelsFinished;
     int Fullscreen = false;
     int BetterGraphics = true; //use some better graphics/animations like in other versions
+    ERenderMode RenderMode = ERenderMode::PIXELART;
 };
 
 extern SConfig SyobonGlobalConfig;

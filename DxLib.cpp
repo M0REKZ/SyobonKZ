@@ -4,6 +4,7 @@
 #include "crossplatform.h"
 #include "global_vars.h"
 #include "loadg.h"
+#include "config.h"
 
 SDL_Joystick *joystick;
 
@@ -51,6 +52,8 @@ int DxLib_Init()
         fprintf(stderr, "Unable to init SDL: %s\n", SDL_GetError());
         return -1;
     }
+
+    LoadConfig();
 
     if (!(screen =
               SyobonKZCreateWindow(SYOBONKZ_SCREEN_SIZE_X /*(int)fmax/100 */,
