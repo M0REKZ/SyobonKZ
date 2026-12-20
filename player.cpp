@@ -80,21 +80,21 @@ void HandlePlayer()
     xx[1] = 700;
     xx[8] = 500;
     xx[9] = 700;
-    xx[12] = 1;
-    xx[13] = 2;
+    //xx[12] = 1; //+KZ: values is set, but never used
+    //xx[13] = 2; //+KZ: too
 
     // すべり補正 (Slip correction)
     if (PlayerGroundType == EPlayerGroundType::SLIP)
     {
         xx[0] = 20;
-        xx[12] = 9;
-        xx[13] = 10;
+        //xx[12] = 9;
+        //xx[13] = 10;
     }
     if (PlayerSwimMode)
     {
         xx[0] = 25;
-        xx[12] = 1;
-        xx[13] = 2;
+        //xx[12] = 1;
+        //xx[13] = 2;
     }
     // if (PlayerGrounded==0){xx[0]-=15;}
     if (PlayerAction.Accel == -1)
