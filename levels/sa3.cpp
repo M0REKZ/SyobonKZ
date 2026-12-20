@@ -903,17 +903,52 @@ void HandleSyobonActionThreeLevels()
     {
         LevelType = ELevelType::SA_ALL_STARS_WATER;
 
-        scrollx = 0;
+        scrollx = 200000;
 
         PlayerX = (2 * 29) * 100 - 350;
         PlayerY = (12 * 29 - 12 - 6) * 100;
 
-        for(int grounds = 0; grounds < 20; grounds++)
+        for(int grounds = 0; grounds < 90; grounds++)
         {
             BlockCreate(grounds, 13, EBlockType::GROUND_TOP);
             BlockCreate(grounds, 14, EBlockType::GROUND_BOTTOM);
         }
 
-        CreateEnemy(16, 7, 0, 0, EEnemyType::SA3_SHARK, EEnemySubType::NONE);
+        //CreateEnemy(16, 7, 0, 0, EEnemyType::SA3_SHARK, EEnemySubType::NONE);
+        CreateEnemy(11, 11, 0, 0, EEnemyType::JIEN, EEnemySubType::JIEN_NORMAL);
+
+        BlockCreate(6, 9, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(6, 10, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(6, 11, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(6, 12, EBlockType::SA3_WATER_PLANT);
+
+        BlockCreate(13, 11, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(13, 12, EBlockType::SA3_WATER_PLANT);
+
+        BlockCreate(10, 3.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(10, 4.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(10, 5.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(10, 6.5, EBlockType::SA3_WATER_PLANT);
+
+        BlockCreate(12, 3.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(12, 4.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(12, 5.5, EBlockType::SA3_WATER_PLANT);
+
+        BlockCreate(15, 3.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(15, 4.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(15, 5.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(15, 6.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(15, 7.5, EBlockType::SA3_WATER_PLANT);
+
+        //prevent cheat
+        BlockCreate(10, 0.5, EBlockType::HARD_BLOCK);
+        BlockCreate(17, 0.5, EBlockType::HARD_BLOCK);
+
+        BlockCreate(10, 1.5, EBlockType::HARD_BLOCK);
+        BlockCreate(17, 1.5, EBlockType::HARD_BLOCK);
+        for(int tops = 10; tops <= 17; tops++)
+        {
+            BlockCreate(tops, 2.5, EBlockType::HARD_BLOCK);
+        }
     }
 }

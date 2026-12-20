@@ -129,6 +129,7 @@ enum class EBlockType : int
     SA3_WHITE_SPIKE_UP,
     SA3_BRICK_BRITTLE, //requires player Y speed
     SA3_ITEM_BLOCK_OPEN_OVERWORLD,
+    SA3_WATER_PLANT,
 
     //+KZ
     SYOBONKZ_HIDDEN_BLOCK,

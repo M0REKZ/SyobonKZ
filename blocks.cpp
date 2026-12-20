@@ -22,6 +22,78 @@ void RenderBlocks()
         xx[3] = xx[2];
         if (xx[0] + xx[2] * 100 >= -10 && xx[1] <= fxmax)
         {
+            if(currentGame != EShobonActionGame::SHOBON_ACTION_1_AND_2)
+            {
+                if (LevelType == ELevelType::SA_ALL_STARS_WATER)
+                {
+                    switch (BlockType[t])
+                    {
+                        case EBlockType::GROUND_TOP:
+                            DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[28]);
+                            continue;
+                        case EBlockType::GROUND_BOTTOM:
+                            DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[29]);
+                            continue;
+                        case EBlockType::BRICK:
+                            DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[30]);
+                            continue;
+                        case EBlockType::HARD_BLOCK:
+                            DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[31]);
+                            continue;
+                        case EBlockType::ITEM_BLOCK_OPEN:
+                        case EBlockType::ITEM_BLOCK_COINS_OPEN:
+                        case EBlockType::ITEM_BLOCK_POISON_OPEN:
+                            DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[30]);
+                            continue;
+                        default:
+                            break;
+                    }
+                }
+                
+                switch(BlockType[t])
+                {
+                    case EBlockType::SA3_WATER_PLANT:
+                        DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[33]);
+                        continue;
+                    case EBlockType::SA3_GRAY_SPIKE_LEFT:
+                    case EBlockType::SA3_GRAY_SPIKE_RIGHT:
+                        if(BlockType[t] == EBlockType::SA3_GRAY_SPIKE_LEFT)
+                        {
+                            DrawTurnGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[2]);
+                        }
+                        else
+                        {
+                            DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[2]);
+                        }
+                        continue;
+                    case EBlockType::SA3_WHITE_SPIKE_DOWN:
+                        DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[16]);
+                        continue;
+                    case EBlockType::SA3_WHITE_SPIKE_UP:
+                        SyobonKZDrawVertTurnGraph((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[16]);
+                        continue;
+                    case EBlockType::SA3_BRICK_BRITTLE:
+                        DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[17]);
+                        continue;
+                    case EBlockType::SA3_ITEM_BLOCK_OPEN_OVERWORLD:
+                        DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Sliced_GFX[3][1]);
+                        continue;
+                    case EBlockType::BRICK_BRITTLE:
+                        if(BlockSubType[t] == EBlockSubType::BRICK_BRITTLE_SA3_GROUND_TOP)
+                        {
+                            DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Sliced_GFX[xx[9] + 5 /* GROUND_TOP */][1]);
+                            continue;
+                        }
+                        else if(BlockSubType[t] == EBlockSubType::BRICK_BRITTLE_SA3_GROUND_BOTTOM)
+                        {
+                            DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Sliced_GFX[xx[9] + 6 /* GROUND_BOTTOM */][1]);
+                            continue;
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
 
             xx[9] = 0;
             if (LevelType == ELevelType::UNDERGROUND)
@@ -141,48 +213,6 @@ void RenderBlocks()
             {
                 drawimage(Sliced_GFX[0][2], xx[0] / 100 + 2,
                           xx[1] / 100 + 1);
-            }
-
-            if(currentGame != EShobonActionGame::SHOBON_ACTION_1_AND_2)
-            {
-                switch(BlockType[t])
-                {
-                    case EBlockType::SA3_GRAY_SPIKE_LEFT:
-                    case EBlockType::SA3_GRAY_SPIKE_RIGHT:
-                        if(BlockType[t] == EBlockType::SA3_GRAY_SPIKE_LEFT)
-                        {
-                            DrawTurnGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[2]);
-                        }
-                        else
-                        {
-                            DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[2]);
-                        }
-                        break;
-                    case EBlockType::SA3_WHITE_SPIKE_DOWN:
-                        DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[16]);
-                        break;
-                    case EBlockType::SA3_WHITE_SPIKE_UP:
-                        SyobonKZDrawVertTurnGraph((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[16]);
-                        break;
-                    case EBlockType::SA3_BRICK_BRITTLE:
-                        DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Main_GFX_KZ[17]);
-                        break;
-                    case EBlockType::SA3_ITEM_BLOCK_OPEN_OVERWORLD:
-                        DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Sliced_GFX[3][1]);
-                        break;
-                    case EBlockType::BRICK_BRITTLE:
-                        if(BlockSubType[t] == EBlockSubType::BRICK_BRITTLE_SA3_GROUND_TOP)
-                        {
-                            DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Sliced_GFX[xx[9] + 5 /* GROUND_TOP */][1]);
-                        }
-                        else if(BlockSubType[t] == EBlockSubType::BRICK_BRITTLE_SA3_GROUND_BOTTOM)
-                        {
-                            DrawGraphZ((BlockX[t] - fx) / 100, (BlockY[t] - fy) / 100, Sliced_GFX[xx[9] + 6 /* GROUND_BOTTOM */][1]);
-                        }
-                        break;
-                    default:
-                        break;
-                }
             }
         }
     }
