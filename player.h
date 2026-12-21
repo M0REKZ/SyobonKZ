@@ -106,13 +106,20 @@ extern int PlayerInvincibleON;
 // +KZ: Used for player input -> game interaction, actaon[5] and actaon[6] were unused
 struct SPlayerAction
 {
+    enum class EJumpState : int
+    {
+        DONT_JUMP = 0,
+        JUMP_NOW = 1,
+        JUMP_NEXT_FRAME = 10,
+    };
+
     // actaon[0]:
     //  Handles player input acceleration (left and right), toggles between 1/3 and -1/-3 when playing on icy stages, delaying input effect.
     int Accel;
 
     // actaon[1]:
     //  Handles player being able to jump, when pressing the jump key it toggles between 1 and 10 all the time?? D:
-    int CanJump;
+    EJumpState CanJump;
 
     // actaon[2]:
     //  Handles player being able to bounce higher when pressing jump while stomping some enemies.
