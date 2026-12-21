@@ -436,6 +436,9 @@ void Mainprogram()
 					LevelType = (ELevelType)SyobonRand(5);
 			}
 
+			//+KZ: Fix Nyassun after credits
+			//	https://github.com/M0REKZ/SyobonKZ/issues/29
+			xx[26] = 0;
 		} // zxon
 
 		HandlePlayer();
