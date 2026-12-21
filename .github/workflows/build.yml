@@ -66,23 +66,23 @@ jobs:
       - name: Setup MSYS2
         uses: msys2/setup-msys2@v2
         with:
-          msystem: mingw64
+          msystem: clang64
           update: true
           install: >
-            mingw-w64-x86_64-toolchain
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-make
-            mingw-w64-x86_64-sdl3
-            mingw-w64-x86_64-sdl3-image
-            mingw-w64-x86_64-sdl3-mixer
-            mingw-w64-x86_64-sdl3-ttf
+            mingw-w64-clang-x86_64-toolchain
+            mingw-w64-clang-x86_64-cmake
+            mingw-w64-clang-x86_64-make
+            mingw-w64-clang-x86_64-sdl3
+            mingw-w64-clang-x86_64-sdl3-image
+            mingw-w64-clang-x86_64-sdl3-mixer
+            mingw-w64-clang-x86_64-sdl3-ttf
 
       - name: Build SyobonKZ
         shell: msys2 {0}
         run: |
           mkdir -p build
           cd build
-          cmake -G "MinGW Makefiles" -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ ..
+          cmake -G "MinGW Makefiles" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ ..
           mingw32-make
 
       - name: Prepare artifact
