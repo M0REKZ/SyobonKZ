@@ -177,6 +177,8 @@ void HandlePlayer()
     }
     if (PlayerAction.CanJump == SPlayerAction::EJumpState::JUMP_NOW && (PlayerSwimMode || PlayerGrounded == 1))
     {
+        //+KZ: just jumped, simulate part of the legacy behaviour to avoid some cheats
+        PlayerAction.CanJump = SPlayerAction::EJumpState::DONT_JUMP;
         if (PlayerSwimMode)
         {
             if (PlayerSwimDelay <= 0)// && PlayerY >= 6000)
@@ -197,7 +199,11 @@ void HandlePlayer()
         }
     }
     if (PlayerAction.CanJump < SPlayerAction::EJumpState::JUMP_NEXT_FRAME /*+KZ: it was <= 9 */)
-        PlayerAction.CanJump = SPlayerAction::EJumpState::DONT_JUMP;
+    {
+        //+KZ: dont be inconsistent to be able to jump in fragile lifts
+        if (!(CheckHitKey(KEY_INPUT_Z) == 1 || CheckHitKey(KEY_INPUT_UP) == 1 || SyobonKZJoystickGetButton(joystick, JOYSTICK_JUMP)))
+            PlayerAction.CanJump = SPlayerAction::EJumpState::DONT_JUMP;
+    }
 
     // if (actaon[1]==1){my+=xx[1];actaon[1]=0;}
 
@@ -830,10 +836,9 @@ void HandlePlayerInput()
                 PlayerVelY = -1500;
             }
         }
-        // && xx[0]==0 && md<=-10
 
-        // if (mjumptm==7 && md>=-900){}
-        if (local_xx_0 == 0)
+        //+KZ: dont be inconsistent to jump in fragile lifts
+        if (local_xx_0 == 0 && PlayerAction.CanJump != SPlayerAction::EJumpState::JUMP_NOW)
             PlayerAction.CanJump = SPlayerAction::EJumpState::JUMP_NEXT_FRAME;
     }
     // if (( key & PAD_INPUT_UP) && keytm<=0){actaon[0]=-1;PlayerLookingDirection=0;}

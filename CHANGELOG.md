@@ -3,6 +3,8 @@ Release Changelog
 
 **SyobonKZ V2.5**
 * Allow to choose between "Nearest" and "Linear" pixel scaling modes
+* Fix mismatches/bugs from the original games:
+    * Fix inconsistent jump in fragile lifts
 
 **SyobonKZ V2.4**
 * Improve credits in readme and in-game credits screen
