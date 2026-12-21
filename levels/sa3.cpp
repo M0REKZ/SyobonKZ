@@ -950,5 +950,83 @@ void HandleSyobonActionThreeLevels()
         {
             BlockCreate(tops, 2.5, EBlockType::HARD_BLOCK);
         }
+
+        CreateEnemy(25, 9.5, 0, 0, EEnemyType::SA3_SHARK, EEnemySubType::NONE);
+
+        BlockCreate(24, 10, EBlockType::HARD_BLOCK);
+        BlockCreate(25, 10, EBlockType::HARD_BLOCK);
+        BlockCreate(26, 10, EBlockType::HARD_BLOCK);
+
+        BlockCreate(23, 11, EBlockType::HARD_BLOCK);
+        BlockCreate(24, 11, EBlockType::HARD_BLOCK);
+        BlockCreate(25, 11, EBlockType::HARD_BLOCK);
+        BlockCreate(26, 11, EBlockType::HARD_BLOCK);
+
+        for(int stair = 22; stair <= 31; stair++)
+        {
+            BlockCreate(stair, 12, EBlockType::HARD_BLOCK);
+        }
+
+        BlockCreate(29, 10, EBlockType::HARD_BLOCK);
+
+        BlockCreate(29, 11, EBlockType::HARD_BLOCK);
+        BlockCreate(30, 11, EBlockType::HARD_BLOCK);
+        BlockCreate(31, 11, EBlockType::HARD_BLOCK);
+
+        ObjectCreate(27, 8, 2, 1, EObjectType::BLACK_OUTLINE_PIPE_PART, EObjectSubType::NONE);
+        ObjectCreate(27 + GAME_X_POS_TO_DOUBLE(500), 9, 2 - GAME_X_POS_TO_DOUBLE(1000), 3, EObjectType::BLACK_OUTLINE_PIPE_PART, EObjectSubType::NONE);
+
+        for(int tops = 24; tops <= 31; tops++)
+        {
+            if (tops > 24 && tops < 31)
+            {
+                BlockCreate(tops, 1.5, EBlockType::SA3_WHITE_SPIKE_DOWN);
+            }
+            
+            BlockCreate(tops, 0.5, EBlockType::HARD_BLOCK);
+        }
+
+        CreateEnemy(43, 7.5, 0, 0, EEnemyType::JIEN, EEnemySubType::JIEN_NORMAL);
+
+        //prevent cheat
+        BlockCreate(36, 0.5, EBlockType::HARD_BLOCK);
+        BlockCreate(53, 0.5, EBlockType::HARD_BLOCK);
+
+        BlockCreate(36, 1.5, EBlockType::HARD_BLOCK);
+        BlockCreate(53, 1.5, EBlockType::HARD_BLOCK);
+        for(int stair = 36; stair <= 53; stair++)
+        {
+            BlockCreate(stair, 2.5, EBlockType::HARD_BLOCK);
+            BlockCreate(stair, 5.5, EBlockType::HARD_BLOCK);
+            BlockCreate(stair, 8.5, EBlockType::HARD_BLOCK);
+            BlockCreate(stair, 11.5, EBlockType::HARD_BLOCK);
+
+            if (stair % 2 && stair < 53)
+            {
+                BlockCreate(stair, 10.5, EBlockType::COIN);
+            }
+            
+        }
+
+        for(int wall = 0; wall <= 6; wall++)
+        {
+            BlockCreate(54, wall + 5.5, EBlockType::HARD_BLOCK);
+
+            BlockCreate(56, wall + 4.5, EBlockType::HARD_BLOCK);
+
+            BlockCreate(wall + 64, 2.5, EBlockType::HARD_BLOCK);
+        }
+
+        for(int wall = 0; wall <= 3; wall++)
+        {
+            BlockCreate(60, wall + 1.5, EBlockType::HARD_BLOCK);
+
+            BlockCreate(62, wall + 2.5, EBlockType::HARD_BLOCK);
+            BlockCreate(62, wall + 8.5, EBlockType::HARD_BLOCK);
+
+            BlockCreate(64, wall + 5.5, EBlockType::HARD_BLOCK);
+
+            BlockCreate(69, wall + 6.5, EBlockType::SA3_WATER_PLANT);
+        }
     }
 }
