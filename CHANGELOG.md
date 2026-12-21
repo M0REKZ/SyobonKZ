@@ -5,6 +5,7 @@ Release Changelog
 * Allow to choose between "Nearest" and "Linear" pixel scaling modes
 * Fix mismatches/bugs from the original games:
     * Fix inconsistent jump in fragile lifts
+    * Optionally fix Bad Star flying or not appearing bug in 1-2 and 1-3
 
 **SyobonKZ V2.4**
 * Improve credits in readme and in-game credits screen

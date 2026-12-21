@@ -27,12 +27,16 @@ const char *pBetterSpritesOFFText = "Use better sprites: OFF";
 const char *pRenderingModeNearest = "Render mode (Requires restart): Nearest";
 const char *pRenderingModeLinear = "Render mode (Requires restart): Linear";
 
+const char *pFixBadStarsON = "Fix Bad Star Enemy: ON";
+const char *pFixBadStarsOFF = "Fix Bad Star Enemy: OFF";
+
 const char *pOptionsLabels[] = {
     "Toggle fullscreen",
     pBetterSpritesONText,
     #ifdef SYOBONKZ_USE_SDL3
     pRenderingModeLinear,
     #endif
+    pFixBadStarsON,
     "Save changes",
     nullptr,
 };
@@ -416,6 +420,8 @@ void HandlePauseState()
         pOptionsLabels[i] = SyobonGlobalConfig.RenderMode == SConfig::ERenderMode::NEAREST ? pRenderingModeNearest : pRenderingModeLinear;
         i++;
         #endif
+        pOptionsLabels[i] = SyobonGlobalConfig.FixBadStars ? pFixBadStarsON : pFixBadStarsOFF;
+        i++;
     }
 
     HandlePauseKeys();
@@ -481,6 +487,14 @@ void HandlePauseState()
                 else if(SELECTED_LABEL("Render mode (Requires restart): Nearest"))
                 {
                     SyobonGlobalConfig.RenderMode = SConfig::ERenderMode::LINEAR;
+                }
+                else if(SELECTED_LABEL("Fix Bad Star Enemy: ON"))
+                {
+                    SyobonGlobalConfig.FixBadStars = false;
+                }
+                else if(SELECTED_LABEL("Fix Bad Star Enemy: OFF"))
+                {
+                    SyobonGlobalConfig.FixBadStars = true;
                 }
             }
             else if(PauseState == EPauseState::LEVEL_SELECT)

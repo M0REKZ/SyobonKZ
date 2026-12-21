@@ -2506,6 +2506,9 @@ int CreateEnemy(double PosX, double PosY, double VelX, double VelY, EEnemyType E
 
         EnemyMovementType[index] = 1;
 
+        //+KZ: otherwise BAD_STAR will jump on first frame
+        EnemyGrounded[index] = 0;
+
         int Type = (int)EnemyType[index];
 
         //avoid out of bounds memory access
@@ -2690,6 +2693,12 @@ void CreateEnemyLegacy(
             if (EntityType == EEnemyType::FIREBAR_CLOCKWISE)
             {
                 EnemyAITimer[EnemyCount] = SyobonRand(179) + (-90);
+            }
+
+            //+KZ: fix stars in 1-2 and 1-3
+            if(SyobonGlobalConfig.FixBadStars && EntityType == EEnemyType::BAD_STAR)
+            {
+                EnemyGrounded[EnemyCount] = 0;
             }
 
             EnemyCount += 1;

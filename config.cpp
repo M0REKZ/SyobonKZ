@@ -52,6 +52,7 @@ void SaveConfig()
         file << "FULLSCREEN " << (int)SyobonKZIsFullscreen() << std::endl;
         file << "BETTER_GRAPHICS " << (int)SyobonGlobalConfig.BetterGraphics << std::endl;
         file << "RENDER_MODE " << (int)SyobonGlobalConfig.RenderMode << std::endl;
+        file << "FIX_BAD_STARS " << (int)SyobonGlobalConfig.FixBadStars << std::endl;
 
         file.close();
 
@@ -100,6 +101,10 @@ void LoadConfig()
             if(strstr(line.c_str(), "RENDER_MODE"))
             {
                 sscanf(line.c_str(), "RENDER_MODE %d", (int *)&SyobonGlobalConfig.RenderMode);
+            }
+            if(strstr(line.c_str(), "FIX_BAD_STARS"))
+            {
+                sscanf(line.c_str(), "FIX_BAD_STARS %d", (int *)&SyobonGlobalConfig.FixBadStars);
             }
         }
 
