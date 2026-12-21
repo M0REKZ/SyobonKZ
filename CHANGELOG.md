@@ -2,7 +2,7 @@ Release Changelog
 -----------------
 
 **SyobonKZ V2.5**
-* Allow to choose between "Nearest" and "PixelArt" pixel scaling modes
+* Allow to choose between "Nearest" and "Linear" pixel scaling modes
 
 **SyobonKZ V2.4**
 * Improve credits in readme and in-game credits screen

@@ -25,13 +25,13 @@ const char *pBetterSpritesONText = "Use better sprites: ON";
 const char *pBetterSpritesOFFText = "Use better sprites: OFF";
 
 const char *pRenderingModeNearest = "Render mode (Requires restart): Nearest";
-const char *pRenderingModePixelArt = "Render mode (Requires restart): PixelArt";
+const char *pRenderingModeLinear = "Render mode (Requires restart): Linear";
 
 const char *pOptionsLabels[] = {
     "Toggle fullscreen",
     pBetterSpritesONText,
     #ifdef SYOBONKZ_USE_SDL3
-    pRenderingModePixelArt,
+    pRenderingModeLinear,
     #endif
     "Save changes",
     nullptr,
@@ -413,7 +413,7 @@ void HandlePauseState()
         pOptionsLabels[i] = SyobonGlobalConfig.BetterGraphics ? pBetterSpritesONText : pBetterSpritesOFFText;
         i++;
         #ifdef SYOBONKZ_USE_SDL3
-        pOptionsLabels[i] = SyobonGlobalConfig.RenderMode == SConfig::ERenderMode::NEAREST ? pRenderingModeNearest : pRenderingModePixelArt;
+        pOptionsLabels[i] = SyobonGlobalConfig.RenderMode == SConfig::ERenderMode::NEAREST ? pRenderingModeNearest : pRenderingModeLinear;
         i++;
         #endif
     }
@@ -474,13 +474,13 @@ void HandlePauseState()
                 {
                     SyobonGlobalConfig.BetterGraphics = true;
                 }
-                else if(SELECTED_LABEL("Render mode (Requires restart): PixelArt"))
+                else if(SELECTED_LABEL("Render mode (Requires restart): Linear"))
                 {
                     SyobonGlobalConfig.RenderMode = SConfig::ERenderMode::NEAREST;
                 }
                 else if(SELECTED_LABEL("Render mode (Requires restart): Nearest"))
                 {
-                    SyobonGlobalConfig.RenderMode = SConfig::ERenderMode::PIXELART;
+                    SyobonGlobalConfig.RenderMode = SConfig::ERenderMode::LINEAR;
                 }
             }
             else if(PauseState == EPauseState::LEVEL_SELECT)

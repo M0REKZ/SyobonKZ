@@ -177,7 +177,7 @@ SDL_Surface *SyobonKZCreateWindow(int width, int height, int bpp, Uint32 flags)
             return nullptr;
         }
 
-        SDL_SetTextureScaleMode(pTexture, SyobonGlobalConfig.RenderMode == SConfig::ERenderMode::NEAREST ? SDL_SCALEMODE_NEAREST : SDL_SCALEMODE_PIXELART);
+        SDL_SetTextureScaleMode(pTexture, SyobonGlobalConfig.RenderMode == SConfig::ERenderMode::NEAREST ? SDL_SCALEMODE_NEAREST : SDL_SCALEMODE_LINEAR);
 
         return pWindowSurface;
     #endif
