@@ -3,6 +3,8 @@ Release Changelog
 
 **SyobonKZ V2.5**
 * Allow to choose between "Nearest" and "Linear" pixel scaling modes
+* Add Kill Button to Android
+* Add confirmation for killing the player (avoid accidental death)
 * Fix mismatches/bugs from the original games:
     * Fix inconsistent jump in fragile lifts
     * Optionally fix Bad Star flying or not appearing bug in 1-2 and 1-3
