@@ -5,6 +5,7 @@
 #include "title.h"
 #include "config.h"
 #include "loadg.h"
+#include "player.h"
 
 const char *pPauseLabels[] = {
     "Resume",
@@ -98,6 +99,12 @@ const char *pNotActuallyLevelSelectSyobonKZCredits[] = {
     "OpenSyobonAction Credits:",
     "Mathew Velasquez",
     "akemin-dayo",
+    nullptr,
+};
+
+const char *pKillShobon[] = {
+    "Yeah",
+    "NO!",
     nullptr,
 };
 
@@ -270,6 +277,10 @@ const char ** GetCurrentLabels()
             return pNotActuallyLevelSelectSyobonKZCredits;
             break;
         }
+    }
+    else if(PauseState == EPauseState::KILL_CONFIRM)
+    {
+        return pKillShobon;
     }
     return nullptr;
 }
@@ -574,6 +585,22 @@ void HandlePauseState()
                     TitleWaitToReleaseKey();
                 }
             }
+            else if(PauseState == EPauseState::KILL_CONFIRM)
+            {
+                if(SELECTED_LABEL("Yeah"))
+                {
+                    if (PlayerHealth >= 1)
+                        PlayerHealth = 0;
+                    if (SyobonSection >= 5)
+                    {
+                        SyobonSection = 0;
+                        stagepoint = 0;
+                    }
+                }
+                
+                TogglePauseState(EPauseState::PAUSE);
+                TitleWaitToReleaseKey();
+            }
         }
     }
 }
@@ -590,6 +617,10 @@ void RenderPauseState()
             DrawString(SYOBONKZ_SCREEN_SIZE_X / 2 - ((sizeof("Credits:") - 1) * 9) / 2, 30, "Credits:", color);
         else
             DrawString(SYOBONKZ_SCREEN_SIZE_X / 2 - ((sizeof("Select level:") - 1) * 9) / 2, 30, "Select level:", color);
+    }
+    else if(PauseState == EPauseState::KILL_CONFIRM)
+    {
+        DrawString(SYOBONKZ_SCREEN_SIZE_X / 2 - ((sizeof("Are you sure you want to kill Shobon?") - 1) * 9) / 2, 50, "Are you sure you want to kill Shobon?", color);
     }
     else
         DrawString(SYOBONKZ_SCREEN_SIZE_X / 2 - ((sizeof("Paused") - 1) * 9) / 2, 50, "Paused", color);

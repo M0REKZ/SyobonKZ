@@ -11,6 +11,7 @@
 #include "objects.h"
 #include "backgrounds.h"
 #include "lifts.h"
+#include "pause.h"
 
 int PlayerX, PlayerY, PlayerSizeX, PlayerSizeY, PlayerHealth;
 int PlayerVelX, PlayerVelY, PlayerWalkAnimTimer, PlayerWalkAnim;
@@ -797,13 +798,8 @@ void HandlePlayerInput()
     // if (CheckHitKey(KEY_INPUT_Q)==1){mkeytm=0;}
     if (CheckHitKey(KEY_INPUT_O) == 1)
     {
-        if (PlayerHealth >= 1)
-            PlayerHealth = 0;
-        if (SyobonSection >= 5)
-        {
-            SyobonSection = 0;
-            stagepoint = 0;
-        }
+        //code moved to pause.cpp
+        TogglePauseState(EPauseState::KILL_CONFIRM);
     }
 
     if (PlayerInputTimer <= 0)

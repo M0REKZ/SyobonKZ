@@ -139,7 +139,7 @@ void Emscripten_WaitKey()
         }
     }
 
-    SDL_Rect LeftButton, RightButton, UpButton, DownButton, JumpButton, PauseButton;
+    SDL_Rect LeftButton, RightButton, UpButton, DownButton, JumpButton, PauseButton, KillButton;
 
     void UpdateTouchControls()
     {
@@ -150,22 +150,26 @@ void Emscripten_WaitKey()
         //simple way to detect if phone is landscape so we put the buttons in a better position
         bool Landscape = w > h;
 
-        int ButtonsSizeY = Landscape ? 150 : 130;
+        int ButtonsSize = Landscape ? 150 : 130;
         int ButtonsStartX = Landscape ? 75 : 25;
-        int ButtonsStartY = (h - ((Landscape ? 75 : 256) + ButtonsSizeY * 2)) + ButtonsSizeY / 2;
+        int ButtonsStartY = (h - ((Landscape ? 75 : 256) + ButtonsSize * 2)) + ButtonsSize / 2;
+        int ButtonsStartTopY = Landscape ? 50 : 125;
 
         //Left
-        LeftButton = {ButtonsStartX, ButtonsStartY, ButtonsSizeY + ButtonsSizeY/2, ButtonsSizeY};
-        RightButton = {LeftButton.x + LeftButton.w + 6, ButtonsStartY, ButtonsSizeY + ButtonsSizeY/2, ButtonsSizeY};
-        DownButton = {LeftButton.x + (LeftButton.w + 6 * 2) / 2, ButtonsStartY + ButtonsSizeY + 6, ButtonsSizeY + ButtonsSizeY/2 + 3 * 2, ButtonsSizeY / 3 * 2};
+        LeftButton = {ButtonsStartX, ButtonsStartY, ButtonsSize + ButtonsSize/2, ButtonsSize};
+        RightButton = {LeftButton.x + LeftButton.w + 6, ButtonsStartY, ButtonsSize + ButtonsSize/2, ButtonsSize};
+        DownButton = {LeftButton.x + (LeftButton.w + 6 * 2) / 2, ButtonsStartY + ButtonsSize + 6, ButtonsSize + ButtonsSize/2 + 3 * 2, ButtonsSize / 3 * 2};
         UpButton = DownButton;
         UpButton.y = LeftButton.y - (UpButton.h + 6);
 
         //UpRight
-        PauseButton = {w - (ButtonsSizeY + ButtonsStartX), Landscape ? 50 : 125, ButtonsSizeY, ButtonsSizeY};
+        PauseButton = {w - (ButtonsSize + ButtonsStartX), ButtonsStartTopY, ButtonsSize, ButtonsSize};
+
+        //UpLeft
+        KillButton = {ButtonsStartX, ButtonsStartTopY, ButtonsSize, ButtonsSize};
 
         //Right
-        JumpButton = {w - (int)(ButtonsSizeY * 1.5f + ButtonsStartX), ButtonsStartY, (int)(ButtonsSizeY * 1.5f), (int)(ButtonsSizeY * 1.5f)};
+        JumpButton = {w - (int)(ButtonsSize * 1.5f + ButtonsStartX), ButtonsStartY, (int)(ButtonsSize * 1.5f), (int)(ButtonsSize * 1.5f)};
     }
 
     void HandleTouchInput()
@@ -187,6 +191,7 @@ void Emscripten_WaitKey()
         bool up_pressed = false;
         bool z_pressed = false;
         bool escape_pressed = false;
+        bool kill_pressed = false;
 
         //Save pressed keys
         for(int j = 0; j < devicecount; ++j)
@@ -210,6 +215,8 @@ void Emscripten_WaitKey()
                     z_pressed = true;
                 else if(SDL_PointInRect(&TouchedPos, &PauseButton))
                     escape_pressed = true;
+                else if(SDL_PointInRect(&TouchedPos, &KillButton))
+                    kill_pressed = true;
 
             }
         }
@@ -244,6 +251,11 @@ void Emscripten_WaitKey()
             SetKeyState(KEY_INPUT_ESCAPE, true);
         else
             QueuedReleasedKeys.insert(KEY_INPUT_ESCAPE);
+
+        if(kill_pressed)
+            SetKeyState(KEY_INPUT_O, true);
+        else
+            QueuedReleasedKeys.insert(KEY_INPUT_O);
     }
 
     SDL_Surface * pDrawControlsSurface = nullptr;
@@ -332,6 +344,12 @@ void Emscripten_WaitKey()
             buttoncolor = SDL_MapSurfaceRGBA(pDrawControlsSurface, 255, 255, 255, 100);
         SDL_FillSurfaceRect(pDrawControlsSurface, &PauseButton, buttoncolor);
 
+        if(GetKeyState(KEY_INPUT_O))
+            buttoncolor = SDL_MapSurfaceRGBA(pDrawControlsSurface, 150, 150, 150, 100);
+        else
+            buttoncolor = SDL_MapSurfaceRGBA(pDrawControlsSurface, 255, 255, 255, 100);
+        SDL_FillSurfaceRect(pDrawControlsSurface, &KillButton, buttoncolor);
+
         buttoncolor = SDL_MapSurfaceRGBA(pDrawControlsSurface, 0, 0, 0, 100);
 
         //MOAHAHAHAHAHAA
@@ -364,6 +382,44 @@ void Emscripten_WaitKey()
         SDL_Rect Decoration = {(PauseButton.x + PauseButton.w / 3) - (PauseButton.w / 6 + (PauseButton.w / 12)), PauseButton.y + PauseButton.h / 6, PauseButton.w / 3, (PauseButton.h / 3) * 2};
         SDL_FillSurfaceRect(pDrawControlsSurface, &Decoration, buttoncolor);
         Decoration.x = (PauseButton.x + ((PauseButton.w / 3) * 2) - (PauseButton.w / 6)) + (PauseButton.w / 12);
+        SDL_FillSurfaceRect(pDrawControlsSurface, &Decoration, buttoncolor);
+
+        //Kill button
+        SyobonKZEvilRectangleColor(pDrawControlsSurface, KillButton, buttoncolor);
+
+        Uint32 eyecolor = buttoncolor;
+
+        // Skull head
+        Decoration.w = KillButton.w / 1.5;
+
+        Decoration.x = KillButton.x + (KillButton.w - Decoration.w) / 2;
+        Decoration.y = KillButton.y + KillButton.h / 6;
+        Decoration.h = KillButton.h / 2.1;
+        SDL_FillSurfaceRect(pDrawControlsSurface, &Decoration, buttoncolor);
+
+        // Left teeth
+        Decoration.x = KillButton.x + KillButton.w / 4.5;
+        Decoration.y = KillButton.y + (KillButton.h / 2);
+        Decoration.w = KillButton.w / 4;
+        Decoration.h = KillButton.h / 3;
+        SDL_FillSurfaceRect(pDrawControlsSurface, &Decoration, buttoncolor);
+
+        // Right teeth
+        Decoration.x = KillButton.x + KillButton.w - (KillButton.w / 4.5) - Decoration.w;
+        SDL_FillSurfaceRect(pDrawControlsSurface, &Decoration, buttoncolor);
+
+        // Eyes
+        if(GetKeyState(KEY_INPUT_O))
+            buttoncolor = SDL_MapSurfaceRGBA(pDrawControlsSurface, 150, 150, 150, 100);
+        else
+            buttoncolor = SDL_MapSurfaceRGBA(pDrawControlsSurface, 255, 255, 255, 100);
+        Decoration.x = KillButton.x + KillButton.w / 3;
+        Decoration.y = KillButton.y + KillButton.h / 3;
+        Decoration.w = KillButton.w / 8;
+        Decoration.h = KillButton.h / 5;
+        SDL_FillSurfaceRect(pDrawControlsSurface, &Decoration, buttoncolor);
+
+        Decoration.x = KillButton.x + (KillButton.w * 13 / 24);
         SDL_FillSurfaceRect(pDrawControlsSurface, &Decoration, buttoncolor);
 
         SDL_UpdateTexture(pDrawControlsTexture, nullptr, pDrawControlsSurface->pixels, pDrawControlsSurface->pitch);

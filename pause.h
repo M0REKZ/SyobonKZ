@@ -6,6 +6,7 @@ enum class EPauseState : int
     PAUSE = 0,
     OPTIONS,
     LEVEL_SELECT,
+    KILL_CONFIRM,
 };
 
 void HandlePauseKeys();
