@@ -1028,5 +1028,89 @@ void HandleSyobonActionThreeLevels()
 
             BlockCreate(69, wall + 6.5, EBlockType::SA3_WATER_PLANT);
         }
+
+        BlockCreate(66, 5.5, EBlockType::HARD_BLOCK);
+        BlockCreate(66, 6.5, EBlockType::HARD_BLOCK);
+        BlockCreate(67, 6.5, EBlockType::HARD_BLOCK);
+        BlockCreate(68, 6.5, EBlockType::HARD_BLOCK);
+        BlockCreate(69, 5.5, EBlockType::HARD_BLOCK);
+
+        BlockCreate(69, 3.5, EBlockType::SA3_WATER_PLANT);
+
+        BlockCreate(64, 3.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(64, 4.5, EBlockType::SA3_WATER_PLANT);
+
+        BlockCreate(62, 6.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(62, 7.5, EBlockType::SA3_WATER_PLANT);
+
+        BlockCreate(60, 5.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(60, 6.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(60, 7.5, EBlockType::HARD_BLOCK);
+        BlockCreate(59, 7.5, EBlockType::HARD_BLOCK);
+        BlockCreate(58, 7.5, EBlockType::HARD_BLOCK);
+        BlockCreate(57, 7.5, EBlockType::HARD_BLOCK);
+
+        //prevent cheat
+        BlockCreate(56, 0.5, EBlockType::HARD_BLOCK);
+        BlockCreate(60, 0.5, EBlockType::HARD_BLOCK);
+        BlockCreate(64, 0.5, EBlockType::HARD_BLOCK);
+        BlockCreate(70, 0.5, EBlockType::HARD_BLOCK);
+
+        BlockCreate(56, 1.5, EBlockType::HARD_BLOCK);
+        BlockCreate(56, 2.5, EBlockType::HARD_BLOCK);
+        BlockCreate(57, 2.5, EBlockType::HARD_BLOCK);
+        BlockCreate(58, 2.5, EBlockType::HARD_BLOCK);
+        BlockCreate(59, 2.5, EBlockType::HARD_BLOCK);
+
+        BlockCreate(59, 6.5, EBlockType::COIN);
+        BlockCreate(58, 6.5, EBlockType::COIN);
+        BlockCreate(57, 6.5, EBlockType::COIN);
+
+        BlockCreate(59, 5.5, EBlockType::HARD_BLOCK);
+        BlockCreate(58, 5.5, EBlockType::HARD_BLOCK);
+
+        BlockCreate(59, 4.5, EBlockType::COIN);
+        BlockCreate(58, 4.5, EBlockType::HARD_BLOCK);
+
+        BlockCreate(57, 10.5, EBlockType::COIN);
+        BlockCreate(58, 10.5, EBlockType::HARD_BLOCK);
+        BlockCreate(58, 11.5, EBlockType::HARD_BLOCK);
+        BlockCreate(59, 11.5, EBlockType::COIN);
+        BlockCreate(59, 10.5, EBlockType::HARD_BLOCK);
+        BlockCreate(59, 9.5, EBlockType::HARD_BLOCK);
+        BlockCreate(60, 10.5, EBlockType::HARD_BLOCK);
+
+        BlockCreate(64, 9.5, EBlockType::COIN);
+
+        CreateEnemy(64, 11.5, 0, 0, EEnemyType::JIEN, EEnemySubType::JIEN_NORMAL);
+
+        //try to fix jien going below walls
+        BlockCreate(62, 12.5, EBlockType::INVISIBLE_BLOCK);
+        BlockCreate(66, 12.5, EBlockType::INVISIBLE_BLOCK);
+
+        BlockCreate(66, 11.5, EBlockType::HARD_BLOCK);
+        BlockCreate(66, 10.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(66, 9.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(66, 8.5, EBlockType::SA3_WATER_PLANT);
+        BlockCreate(67, 11.5, EBlockType::COIN);
+        BlockCreate(68, 11.5, EBlockType::COIN);
+        BlockCreate(69, 11.5, EBlockType::COIN);
+
+        BlockCreate(64, 1.5, EBlockType::HARD_BLOCK);
+        BlockCreate(70, 1.5, EBlockType::HARD_BLOCK);
+
+        BlockCreate(67, 5.5, EBlockType::COIN);
+        CreateEnemy(68, 5.5, 0, 0, EEnemyType::JIEN, EEnemySubType::JIEN_NORMAL);
+
+        //avoid cheat
+        BlockCreate(76, 0.5, EBlockType::HARD_BLOCK);
+
+        for (int wall = 1; wall <= 9; wall++)
+        {
+            BlockCreate(76, 0.5 + wall, EBlockType::HARD_BLOCK);
+
+            BlockCreate(82, 2.5 + wall, EBlockType::HARD_BLOCK);
+        }
+        
     }
 }

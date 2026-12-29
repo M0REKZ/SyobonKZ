@@ -175,6 +175,7 @@ void HandlePlayer()
     if (PlayerSwimDelay > 0)
     {
         PlayerAction.CanJump = SPlayerAction::EJumpState::JUMP_NEXT_FRAME;
+        PlayerVelY = -600;
     }
     if (PlayerAction.CanJump == SPlayerAction::EJumpState::JUMP_NOW && (PlayerSwimMode || PlayerGrounded == 1))
     {
@@ -186,7 +187,7 @@ void HandlePlayer()
             {
                 PlayerSwimDelay = 10;
                 PlayerY -= 400;
-                PlayerVelY = -1200;
+                PlayerVelY = -600;
                 PlaySound(Sounds[5]);
             }
         }
