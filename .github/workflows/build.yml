@@ -83,7 +83,7 @@ jobs:
           mkdir -p build
           cd build
           cmake -G "MinGW Makefiles" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ --parallel ..
-          mingw32-make -j%NUMBER_OF_PROCESSORS%
+          mingw32-make -j4
 
       - name: Prepare artifact
         run: |
