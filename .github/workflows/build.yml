@@ -35,8 +35,8 @@ jobs:
         run: |
           mkdir -p build
           cd build
-          cmake --parallel ..
-          make
+          cmake ..
+          make -j$(nproc)
 
       - name: Prepare artifact
         run: |
@@ -83,7 +83,7 @@ jobs:
           mkdir -p build
           cd build
           cmake -G "MinGW Makefiles" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ --parallel ..
-          mingw32-make
+          mingw32-make -j%NUMBER_OF_PROCESSORS%
 
       - name: Prepare artifact
         run: |
@@ -116,8 +116,8 @@ jobs:
         run: |
           mkdir -p build
           cd build
-          cmake --parallel ..
-          make
+          cmake ..
+          make -j$(sysctl -n hw.ncpu)
 
       - name: Prepare artifact
         run: |
