@@ -2061,6 +2061,17 @@ void RenderEnemies()
                                 }                           
                             }
                         }
+
+                        //+KZ: specific fix for SyobonKZ, since to remove a black line i resized the image in code, lets mirror it
+                        // as it would do originally
+                        if(EnemyType[t] == EEnemyType::KUKKURU)
+                        {
+                            spriteoverriden = true;
+                            if(EnemyLookingDirection[t] == LOOKING_RIGHT)
+                                drawimage(Sliced_GFX[(int)EEnemyType::KUKKURU][3], xx[0] / 100 + 9, xx[1] / 100);
+                            else
+                                drawimage(Sliced_GFX[(int)EEnemyType::KUKKURU][3], xx[0] / 100, xx[1] / 100);
+                        }
                         
                         if(!spriteoverriden)
                             drawimage(Sliced_GFX[(int)EnemyType[t]][3],

@@ -175,7 +175,9 @@ void loadg(void)
     // モララー (Molalla)
     Sliced_GFX[30][3] = DerivationGraph(0, 56, 30, 36, Main_GFX[7]);
     Sliced_GFX[155][3] = DerivationGraph(31 * 3, 56, 30, 36, Main_GFX[7]);
-    Sliced_GFX[31][3] = DerivationGraph(50, 74, 49, 79, Main_GFX[6]);
+    //+KZ: fixed weird black line at the right, was not visible in the castle level though
+    //  before this, image width was 49 (now 40), so the defaultsize of kukkuru is directly set later to 49
+    Sliced_GFX[31][3] = DerivationGraph(50, 74, 40, 79, Main_GFX[6]);
 
     Sliced_GFX[80][3] = DerivationGraph(151, 31, 70, 40, Main_GFX[4]);
     Sliced_GFX[81][3] = DerivationGraph(151, 72, 70, 40, Main_GFX[4]);
@@ -252,6 +254,9 @@ void loadg(void)
     EnemyDefaultSizeY[79] = 15 * 100;
     EnemyDefaultSizeX[85] = 25 * 100;
     EnemyDefaultSizeY[85] = 30 * 10 * 100;
+
+    //+KZ: image size of kukkuru was changed, override it to the original 49 value:
+    EnemyDefaultSizeX[(int)EEnemyType::KUKKURU] = 49 * 100;
 
     // 背景サイズ収得 (Background size acquisition)
     //x1 = 4;

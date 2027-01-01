@@ -9,6 +9,7 @@ Release Changelog
     * Fix inconsistent jump in fragile lifts
     * Optionally fix Bad Star flying or not appearing bug in 1-2 and 1-3
     * Fix Nyassun not falling after credits
+    * Fix a black line rendered along Kukkuru (was not visible in Black background)
 
 **SyobonKZ V2.4**
 * Improve credits in readme and in-game credits screen
