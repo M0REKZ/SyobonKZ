@@ -454,6 +454,7 @@ void HandlePlayer()
             if (PlayerAITimer == 250)
             {
                 //+KZ: save progress
+                if(!SyobonRandomMode)
                 {
                     SyobonGlobalConfig.LevelsFinished.insert({currentGame, SyobonWorld, SyobonLevel});
                     SaveConfig();
@@ -577,8 +578,11 @@ void HandlePlayer()
             if (PlayerAITimer == 440)
             {
                 //+KZ: Save progress
-                SyobonGlobalConfig.LevelsFinished.insert({currentGame, SyobonWorld, SyobonLevel});
-                SaveConfig();
+                if(!SyobonRandomMode)
+                {
+                    SyobonGlobalConfig.LevelsFinished.insert({currentGame, SyobonWorld, SyobonLevel});
+                    SaveConfig();
+                }
 
                 if (PlayerState == EPlayerState::SWORD_ENDING_ANIMATION)
                 {

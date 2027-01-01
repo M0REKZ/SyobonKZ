@@ -52,6 +52,7 @@ const char *pLevelSelectSA_1_AND_2[] = {
     "Bluvel Shobon Action Level 3",
     "Bluvel Shobon Action Level 4",
     "Bluvel Shobon Action \"Special Level\"",
+    "Mysterious Dungeon",
     nullptr,
 };
 
@@ -329,6 +330,10 @@ void ChangeToPauseState(EPauseState newstate)
         OptionsAvailable[0] = currentGame != EShobonActionGame::SYOBONKZ_CREDITS ? true : false;
         OptionsAvailable[8] = currentGame == EShobonActionGame::SHOBON_ACTION_1_AND_2 ? true : false;
 
+        // Random Dungeon is always available in Shobon action 1 & 2
+        OptionsAvailable[9] = currentGame == EShobonActionGame::SHOBON_ACTION_1_AND_2 ? true : false;
+        ShowLevelAsFinished[9] = currentGame == EShobonActionGame::SHOBON_ACTION_1_AND_2 ? true : false;
+
         //check for finished levels
         for(auto finishedlevel : SyobonGlobalConfig.LevelsFinished)
         {
@@ -533,6 +538,16 @@ void HandlePauseState()
                         else if(CurrentSelection == 8)
                         {
                             SyobonWorld = 3;
+                            SyobonLevel = 1;
+                            SyobonSection = 0;
+                        }
+                        //random dungeon
+                        else if(CurrentSelection == 9)
+                        {
+                            SyobonRandomMode = 1;
+
+                            //start in first level
+                            SyobonWorld = 1;
                             SyobonLevel = 1;
                             SyobonSection = 0;
                         }
