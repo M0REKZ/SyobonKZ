@@ -6,6 +6,7 @@ Release Changelog
 * Add Kill Button to Android
 * Add confirmation for killing the player (avoid accidental death)
 * Add Mysterious Dungeon to level select menu (so it can also be played on Android)
+* Removed SDL 1.2 support
 * Fix mismatches/bugs from the original games:
     * Fix inconsistent jump in fragile lifts
     * Optionally fix Bad Star flying or not appearing bug in 1-2 and 1-3
