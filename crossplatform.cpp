@@ -22,7 +22,9 @@ void MainloopEmscripten()
     Mainprogram();
     if (SyobonQuit == 3)
         return;
-    static int prevFPS = 30;
+    //FIXME: the mainloop should not be restarted in the first frame,
+    //  but that makes the game go more than 60 fps for some reason
+    static int prevFPS = -1;
     if (prevFPS != xx[0])
     {
         // Restart the loop with a different Target FPS
@@ -32,47 +34,13 @@ void MainloopEmscripten()
     }
 }
 
-void Empscripten_SetColorKey(SDL_Surface *pSurface, Uint32 Color)
-{
-    SDL_LockSurface(pSurface);
-
-    union PixelColor32
-    {
-        Uint32 Pixel;
-        Uint8 Colors[4];
-    };
-
-    PixelColor32 ColorKey;
-    ColorKey.Pixel = Color;
-
-    // Pixels are weird in emscripten for some reason and does not match exact value
-    //(or it is just me being bad at Emscripten SDL)
-    int Tolerance = 2;
-
-    size_t max = pSurface->w * pSurface->h;
-    for (int i = 0; i < max; ++i)
-    {
-        SDL_Color *pPixel = &((SDL_Color *)pSurface->pixels)[i];
-
-        if (
-            pPixel->r >= ColorKey.Colors[0] - Tolerance && pPixel->r < ColorKey.Colors[0] + Tolerance &&
-            pPixel->g >= ColorKey.Colors[1] - Tolerance && pPixel->g < ColorKey.Colors[1] + Tolerance &&
-            pPixel->b >= ColorKey.Colors[2] - Tolerance && pPixel->b < ColorKey.Colors[2] + Tolerance)
-        {
-            *((Uint32 *)pPixel) = 0;
-        }
-    }
-
-    SDL_UnlockSurface(pSurface);
-}
-
 //+KZ: Emscripten needs a custom WaitKey, otherwise the browser will freeze
 void Emscripten_WaitKey_Loop(void *args /* (args is not used and should not be) */)
 {
     SDL_Event event;
     while (SDL_PollEvent(&event))
     {
-        if (event.type == SDL_KEYDOWN)
+        if (event.type == SYOBONKZ_EVENT_KEYDOWN)
         {
             return;
         }
@@ -541,7 +509,11 @@ void ReleaseKeys()
 
 const char *GetSavePath()
 {
-    #ifdef SYOBONKZ_USE_SDL3
+    //emscripten version used SDL 1.2 initially, using the same old savepath for backcompat
+    #ifdef __EMSCRIPTEN__
+        //Emscripten requires some extra code, check the other functions
+        return SYOBONKZ_EMSCRIPTEN_SAVEPATH;
+    #else
         static std::string PrefPath;
         if(PrefPath.empty())
         {
@@ -557,19 +529,14 @@ const char *GetSavePath()
             }
         }
         return PrefPath.c_str();
-    #elif defined(__EMSCRIPTEN__)
-        //Emscripten requires some extra code, check the other functions
-        return SYOBONKZ_EMSCRIPTEN_SAVEPATH;
-    #else
-        return nullptr;
     #endif
 }
 
 const char *GetBasePath()
 {
-    #ifdef SYOBONKZ_USE_SDL3
-        return SDL_GetBasePath();
-    #else
+    #ifdef __EMSCRIPTEN__
         return "";
+    #else
+        return SDL_GetBasePath();
     #endif
 }

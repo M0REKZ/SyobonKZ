@@ -111,17 +111,7 @@ This project requires the following SDL3 libraries, they are included in this re
 * SDL3_ttf
 * SDL3_gfx
 
-Alternatively you can build SyobonKZ using SDL 1.2 (for old platforms), **but note that SDL 1.2 itself
-is NOT included in this repository**:
-
-* CMake
-* SDL 1.2 (or sdl12-compat with SDL2)
-* SDL_image 1.2
-* SDL_mixer 1.2
-* SDL_ttf 1.2
-* SDL_gfx (dont confuse with SDL***2***_gfx)
-
-As mentioned, the SDL 1.2 extensions and all SDL3 libraries are included as submodules in this repository, to build this project you need to include them when cloning by doing:
+To build this project you need to include them when cloning by doing:
 ```
 git clone --recursive https://github.com/M0REKZ/SyobonKZ.git
 ```
@@ -132,11 +122,6 @@ mkdir build
 cd build
 cmake ..
 make
-```
-
-If you want to use SDL 1.2 instead, use this CMake option:
-```
-cmake -DSYOBONKZ_USE_SDL3=OFF ..
 ```
 
 Gamepad Notes

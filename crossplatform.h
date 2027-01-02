@@ -25,11 +25,6 @@
     //+KZ: Loop works differently
     void MainloopEmscripten();
 
-    //+KZ: Emscripten does not implement SDL_SetColorKey
-    //Empscripten_SetColorKey is a cheap (which means bad :p) replacement for it
-    void Empscripten_SetColorKey(SDL_Surface *pSurface, Uint32 Color);
-    #define SDL_SetColorKey(surface, flags, color) Empscripten_SetColorKey(surface, color)
-
     //+KZ: we must put WaitKey in a different place
     #define SYOBON_WAIT_KEY_MSGBOX_FIX
 

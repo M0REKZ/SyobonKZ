@@ -34,9 +34,7 @@ const char *pFixBadStarsOFF = "Fix Bad Star Enemy: OFF";
 const char *pOptionsLabels[] = {
     "Toggle fullscreen",
     pBetterSpritesONText,
-    #ifdef SYOBONKZ_USE_SDL3
     pRenderingModeLinear,
-    #endif
     pFixBadStarsON,
     "Save changes",
     nullptr,
@@ -432,10 +430,8 @@ void HandlePauseState()
         int i = 1;
         pOptionsLabels[i] = SyobonGlobalConfig.BetterGraphics ? pBetterSpritesONText : pBetterSpritesOFFText;
         i++;
-        #ifdef SYOBONKZ_USE_SDL3
         pOptionsLabels[i] = SyobonGlobalConfig.RenderMode == SConfig::ERenderMode::NEAREST ? pRenderingModeNearest : pRenderingModeLinear;
         i++;
-        #endif
         pOptionsLabels[i] = SyobonGlobalConfig.FixBadStars ? pFixBadStarsON : pFixBadStarsOFF;
         i++;
     }

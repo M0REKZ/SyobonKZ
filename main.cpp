@@ -299,7 +299,6 @@ void rpaint()
 		ScreenshotKeyState = false;
 	}
 
-	#ifdef SYOBONKZ_USE_SDL3
 
 	{
 		static IMG_AnimationEncoder * AnimationEncoder = nullptr;
@@ -342,8 +341,6 @@ void rpaint()
 			IMG_AddAnimationEncoderFrame(AnimationEncoder, screen, local_fps);
 		}
 	}
-
-	#endif
 
 } // rpaint()
 

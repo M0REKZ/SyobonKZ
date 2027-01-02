@@ -18,26 +18,6 @@ else()
     set(BUILD_SHARED_LIBS OFF)
 endif()
 
-# options
-option(SYOBONKZ_USE_SDL3 "Use SDL3, SDL3_image, SDL3_mixer and SDL3_ttf instead of SDL 1.2 counterparts" ON)
-
-# SDL3 error checking
-if(SYOBONKZ_USE_SDL3)
-    add_compile_definitions(SYOBONKZ_USE_SDL3=1)
-
-    if( ${CMAKE_SYSTEM_NAME} MATCHES "Emscripten")
-        message( FATAL_ERROR "SYOBONKZ_USE_SDL3 is unsupported with Emscripten")
-    endif()
-endif()
-
-# html
-if( ${CMAKE_SYSTEM_NAME} MATCHES "Emscripten")
-    set(SYOBONKZ_EMSCRIPTEN_C_FLAGS "-lidbfs.js -s ASYNCIFY -s ASYNCIFY_IMPORTS=InitSaveFS -s USE_SDL=1 -s USE_SDL_IMAGE=1 -s USE_SDL_MIXER=1 -s INITIAL_MEMORY=256MB")
-    set(SYOBONKZ_EMSCRIPTEN_LINK_FLAGS "--use-preload-plugins --preload-file text --preload-file res --preload-file BGM --preload-file SE -sSTACK_SIZE=8MB")
-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${SYOBONKZ_EMSCRIPTEN_C_FLAGS} ${SYOBONKZ_EMSCRIPTEN_LINK_FLAGS}")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${SYOBONKZ_EMSCRIPTEN_C_FLAGS} ${SYOBONKZ_EMSCRIPTEN_LINK_FLAGS}")
-    set(CMAKE_EXECUTABLE_SUFFIX ".html")
-endif()
 
 # import ExternalProject module
 include(ExternalProject)
@@ -51,93 +31,66 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${SYOBONKZ_LIB_INSTALL_DIR}")
 # prevent installing to system directories. 
 set(CMAKE_INSTALL_PREFIX "${CMAKE_BINARY_DIR}" CACHE INTERNAL "")
 
-if(SYOBONKZ_USE_SDL3)
 
-    if( ${CMAKE_SYSTEM_NAME} MATCHES "Android")
-        find_package(SDL3 REQUIRED)
-        find_package(SDL3_image REQUIRED)
-        find_package(SDL3_mixer REQUIRED)
-        find_package(SDL3_ttf REQUIRED)
+if( ${CMAKE_SYSTEM_NAME} MATCHES "Android")
+    find_package(SDL3 REQUIRED)
+    find_package(SDL3_image REQUIRED)
+    find_package(SDL3_mixer REQUIRED)
+    find_package(SDL3_ttf REQUIRED)
 
-        # we will put SDL3::Headers in SDL3_INCLUDE_DIR to pass it into SDL3_gfx
-        get_target_property(SDL3_INCLUDE_DIR SDL3::Headers INTERFACE_INCLUDE_DIRECTORIES)
+    # we will put SDL3::Headers in SDL3_INCLUDE_DIR to pass it into SDL3_gfx
+    get_target_property(SDL3_INCLUDE_DIR SDL3::Headers INTERFACE_INCLUDE_DIRECTORIES)
 
-        # add SDL3_gfx
-        add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3_gfx EXCLUDE_FROM_ALL)
+    # add SDL3_gfx
+    add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3_gfx EXCLUDE_FROM_ALL)
 
-        # dont build static
-        set_target_properties(SDL3_gfx_Static PROPERTIES EXCLUDE_FROM_ALL TRUE)
-        set(SDL3_GFX_LIB SDL3_gfx_Shared)
-    else()
-        # dont build sdl3 tests
-        set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
-        set(SDL_EXAMPLES OFF CACHE BOOL "" FORCE)
+    # dont build static
+    set_target_properties(SDL3_gfx_Static PROPERTIES EXCLUDE_FROM_ALL TRUE)
+    set(SDL3_GFX_LIB SDL3_gfx_Shared)
+else()
+    # dont build sdl3 tests
+    set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
+    set(SDL_EXAMPLES OFF CACHE BOOL "" FORCE)
 
-        # need ttf libs
-        set(SDLTTF_VENDORED ON)
+    # need ttf libs
+    set(SDLTTF_VENDORED ON CACHE BOOL "" FORCE)
 
-        # this gives error when building on windows, we dont need AVIF anyways...
-        set(SDLIMAGE_AVIF OFF CACHE BOOL "" FORCE)
+    # this gives error when building on windows, we dont need AVIF anyways...
+    set(SDLIMAGE_AVIF OFF CACHE BOOL "" FORCE)
 
-        # add SDL3 libs
-        add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3 EXCLUDE_FROM_ALL)
-        add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3_image EXCLUDE_FROM_ALL)
-        add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3_mixer EXCLUDE_FROM_ALL)
-        add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3_ttf EXCLUDE_FROM_ALL)
+    # add SDL3 libs
+    add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3 EXCLUDE_FROM_ALL)
+    add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3_image EXCLUDE_FROM_ALL)
+    add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3_mixer EXCLUDE_FROM_ALL)
+    add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3_ttf EXCLUDE_FROM_ALL)
 
-        # we will put SDL3::Headers in SDL3_INCLUDE_DIR to pass it into SDL3_gfx
-        get_target_property(SDL3_INCLUDE_DIR SDL3::Headers INTERFACE_INCLUDE_DIRECTORIES)
+    # we will put SDL3::Headers in SDL3_INCLUDE_DIR to pass it into SDL3_gfx
+    get_target_property(SDL3_INCLUDE_DIR SDL3::Headers INTERFACE_INCLUDE_DIRECTORIES)
 
-        # add SDL3_gfx
-        add_subdirectory(${PROJECT_SOURCE_DIR}/lib/SDL3_gfx EXCLUDE_FROM_ALL)
+    # add SDL3_gfx
+    ### CMakeLists.txt included with this SDL3_gfx implementation requires a already installed SDL3
+    ### But this project uses it as a submodule, causing it to throw a error while finding it
+    ### So lets just build it as part of this project instead
+    set(SDL3_GFX_DIR ${CMAKE_CURRENT_SOURCE_DIR}/lib/SDL3_gfx)
 
-        # dont build shared
-        set_target_properties(SDL3_gfx_Shared PROPERTIES EXCLUDE_FROM_ALL TRUE)
-        set(SDL3_GFX_LIB SDL3_gfx_Static)
-    endif()
-
-elseif(NOT(${CMAKE_SYSTEM_NAME} MATCHES "Emscripten"))
-
-    # search SDL 1.2 in the system
-    # this allows choosing to use:
-    #   SDL 1.2
-    #   SDL2 with sdl12-compat
-    #   SDL3 with sdl2-compat and sdl12-compat
-    # could be better though...
-    find_package(SDL REQUIRED)
-
-    ExternalProject_Add(SDL_image
-        SOURCE_DIR ${PROJECT_SOURCE_DIR}/lib/SDL_image
-        PREFIX ${CMAKE_INSTALL_PREFIX}
-        CONFIGURE_COMMAND "<SOURCE_DIR>/configure" "--prefix=${SYOBONKZ_LIB_INSTALL_DIR}"
-        BUILD_COMMAND make
-        INSTALL_COMMAND make install
+    file(GLOB SDL3_GFX_SOURCES CONFIGURE_DEPENDS
+        ${SDL3_GFX_DIR}/*.c
+        ${SDL3_GFX_DIR}/*.h
     )
 
-    ExternalProject_Add(SDL_mixer
-        SOURCE_DIR ${PROJECT_SOURCE_DIR}/lib/SDL_mixer
-        PREFIX ${CMAKE_INSTALL_PREFIX}
-        CONFIGURE_COMMAND "<SOURCE_DIR>/configure" "--prefix=${SYOBONKZ_LIB_INSTALL_DIR}"
-        BUILD_COMMAND make
-        INSTALL_COMMAND make install
+    add_library(libSDL3_gfx STATIC ${SDL3_GFX_SOURCES})
+
+    ### Tell SDL3_gfx where to find SDL3 headers
+    target_include_directories(libSDL3_gfx
+        PUBLIC
+            ${SDL3_GFX_DIR}
+            ${SDL3_INCLUDE_DIR}
     )
 
-    ExternalProject_Add(SDL_gfx
-        SOURCE_DIR ${PROJECT_SOURCE_DIR}/lib/SDL_gfx
-        PREFIX ${CMAKE_INSTALL_PREFIX}
-        CONFIGURE_COMMAND "<SOURCE_DIR>/configure" "--prefix=${SYOBONKZ_LIB_INSTALL_DIR}" "--enable-mmx=no" # need to disable mmx on non-x86 CPUs
-        BUILD_COMMAND make
-        INSTALL_COMMAND make install
-    )
-
-    ExternalProject_Add(SDL_ttf
-        SOURCE_DIR ${PROJECT_SOURCE_DIR}/lib/SDL_ttf
-        PREFIX ${CMAKE_INSTALL_PREFIX}
-        CONFIGURE_COMMAND "<SOURCE_DIR>/configure" "--prefix=${SYOBONKZ_LIB_INSTALL_DIR}"
-        BUILD_COMMAND make noinst_PROGRAMS= # noinst_PROGRAMS= avoids building showfont.c, building showfont.c on macOS may fail due to iconv
-        INSTALL_COMMAND make install noinst_PROGRAMS= # read above
-    )
+    set(SDL3_GFX_LIB libSDL3_gfx)
 endif()
+
+
 
 if(MINGW)
     set(SYOBONKZ_WINDOWS_ICON icon.ico)
@@ -228,49 +181,38 @@ if(${CMAKE_SYSTEM_NAME} STREQUAL "Linux")
     target_link_options(${EXECUTABLE_NAME} PRIVATE -static-libstdc++)
 elseif(MINGW)
     target_link_options(${EXECUTABLE_NAME} PRIVATE --static)
+    target_link_options(${EXECUTABLE_NAME} PRIVATE -lpthread)
 endif()
 
-#html
+# html
 if( ${CMAKE_SYSTEM_NAME} MATCHES "Emscripten")
+    set(SYOBONKZ_EMSCRIPTEN_C_FLAGS "-lidbfs.js -s ASYNCIFY -s ASYNCIFY_IMPORTS=InitSaveFS -s INITIAL_MEMORY=256MB")
+    set(SYOBONKZ_EMSCRIPTEN_LINK_FLAGS "--use-preload-plugins --preload-file text --preload-file res --preload-file BGM --preload-file SE -sSTACK_SIZE=32MB")
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${SYOBONKZ_EMSCRIPTEN_C_FLAGS} ${SYOBONKZ_EMSCRIPTEN_LINK_FLAGS}")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${SYOBONKZ_EMSCRIPTEN_C_FLAGS} ${SYOBONKZ_EMSCRIPTEN_LINK_FLAGS}")
+    set(CMAKE_EXECUTABLE_SUFFIX ".html")
     target_link_options(${EXECUTABLE_NAME} PRIVATE
         ${SYOBONKZ_EMSCRIPTEN_LINK_FLAGS}
     )
 endif()
 
-if(SYOBONKZ_USE_SDL3)
+target_include_directories(${EXECUTABLE_NAME} PRIVATE
+    SDL3::Headers
+    SDL3_image::Headers
+    SDL3_mixer::Headers
+    SDL3_ttf::Headers
+    SDL3_gfx::Headers
+    ${CMAKE_BINARY_DIR}/include/
+    ${PROJECT_SOURCE_DIR}/lib/
+)
 
-    target_include_directories(${EXECUTABLE_NAME} PRIVATE
-        SDL3::Headers
-        SDL3_image::Headers
-        SDL3_mixer::Headers
-        SDL3_ttf::Headers
-        SDL3_gfx::Headers
-        ${CMAKE_BINARY_DIR}/include/
-        ${PROJECT_SOURCE_DIR}/lib/
-    )
-
-    target_link_libraries(${EXECUTABLE_NAME} PRIVATE
-        SDL3::SDL3
-        SDL3_image::SDL3_image
-        SDL3_mixer::SDL3_mixer
-        SDL3_ttf::SDL3_ttf
-        ${SDL3_GFX_LIB}
-    )
-elseif(NOT(${CMAKE_SYSTEM_NAME} MATCHES "Emscripten"))
-
-    target_include_directories(${EXECUTABLE_NAME} PRIVATE
-        ${SDL_INCLUDE_DIRS}
-        ${SYOBONKZ_LIB_INSTALL_DIR}/include/SDL
-    )
-
-    target_link_libraries(${EXECUTABLE_NAME} PRIVATE
-        ${SDL_LIBRARIES}
-        ${SYOBONKZ_LIB_INSTALL_DIR}/lib/libSDL_image${CMAKE_SHARED_LIBRARY_SUFFIX}
-        ${SYOBONKZ_LIB_INSTALL_DIR}/lib/libSDL_mixer${CMAKE_SHARED_LIBRARY_SUFFIX}
-        ${SYOBONKZ_LIB_INSTALL_DIR}/lib/libSDL_gfx${CMAKE_SHARED_LIBRARY_SUFFIX}
-        ${SYOBONKZ_LIB_INSTALL_DIR}/lib/libSDL_ttf${CMAKE_SHARED_LIBRARY_SUFFIX}
-    )
-endif()
+target_link_libraries(${EXECUTABLE_NAME} PRIVATE
+    SDL3::SDL3
+    SDL3_image::SDL3_image
+    SDL3_mixer::SDL3_mixer
+    SDL3_ttf::SDL3_ttf
+    ${SDL3_GFX_LIB}
+)
 
 # copy syobon action data
 if(NOT APPLE)
